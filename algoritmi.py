@@ -114,17 +114,69 @@ def simulirano_kaljenje(inst, seed, broj_ocjena=100000, t_pocetna=100, t_krajnja
     return najbolje
 
 
-# ---------- 3. POKRETANJE ----------
+# ---------- 3. TABU PRETRAGA ----------
+
+def tabu_pretraga(inst, seed, broj_ocjena=100000, broj_susjeda=100, trajanje=10):
+    slucajno = random.Random(seed)
+    trenutno = pocetno_rjesenje(inst)
+    trosak = ukupni_trosak(inst, trenutno)
+    najbolje, najbolji_trosak = trenutno, trosak
+    zabranjeno = {}  # ruta -> do koje iteracije je zabranjena
+
+    for iteracija in range(broj_ocjena // broj_susjeda):
+        izabrano = None  # (promjena troska, promjene)
+
+        # Od nekoliko slucajnih promjena trazimo najbolju dozvoljenu
+        for i in range(broj_susjeda):
+            promjene = slucajno.choice(PROMJENE)(inst, trenutno, slucajno)
+            razlika = ocijeni(inst, trenutno, promjene)
+            if razlika is None or not promjene:
+                continue
+            if all(broj < len(trenutno) and trenutno[broj] == ruta
+                   for broj, ruta in promjene.items()):
+                continue  # nista se nije promijenilo
+            tabu = any(zabranjeno.get((tip, tuple(marketi)), -1) >= iteracija
+                       for tip, marketi in promjene.values())
+            novi_najbolji = trosak + razlika < najbolji_trosak - 0.001
+            if tabu and not novi_najbolji:
+                continue
+            if izabrano is None or razlika < izabrano[0]:
+                izabrano = (razlika, promjene)
+
+        if izabrano is None:
+            continue
+
+        # Rute koje upravo napustamo su zabranjene neko vrijeme
+        razlika, promjene = izabrano
+        for broj in promjene:
+            if broj < len(trenutno):
+                tip, marketi = trenutno[broj]
+                zabranjeno[(tip, tuple(marketi))] = iteracija + trajanje
+
+        # Prelazimo na izabrano rjesenje, cak i ako je losije
+        trenutno = primijeni(trenutno, promjene)
+        trosak += razlika
+        if trosak < najbolji_trosak - 0.001:
+            najbolje, najbolji_trosak = trenutno, trosak
+    return najbolje
+
+
+# ---------- 4. POKRETANJE ----------
+
+ALGORITMI = {
+    "Simulirano kaljenje": simulirano_kaljenje,
+    "Tabu pretraga": tabu_pretraga,
+}
 
 if __name__ == "__main__":
     for naziv in ["mala", "velika"]:
         instanca = ucitaj_instancu(naziv)
         pocetni = ukupni_trosak(instanca, pocetno_rjesenje(instanca))
-        start = time.time()
-        rjesenje = simulirano_kaljenje(instanca, seed=1)
-        print("=== Simulirano kaljenje,", round(time.time() - start, 1), "s ===")
-        ispisi(instanca, rjesenje)
-        if not provjeri(instanca, rjesenje):
-            novi = ukupni_trosak(instanca, rjesenje)
-            print("  Pocetni trosak:", round(pocetni, 2), "KM")
-            print("  Usteda:", round(100 * (pocetni - novi) / pocetni, 1), "%")
+        for ime, algoritam in ALGORITMI.items():
+            start = time.time()
+            rjesenje = algoritam(instanca, seed=1)
+            print("===", ime + ",", round(time.time() - start, 1), "s ===")
+            ispisi(instanca, rjesenje)
+            if not provjeri(instanca, rjesenje):
+                novi = ukupni_trosak(instanca, rjesenje)
+                print("  Usteda:", round(100 * (pocetni - novi) / pocetni, 1), "%")

@@ -81,3 +81,14 @@
 - Parametri: temperatura od 100 do 1, 100000 ocjena. Na probnim podacima
   isprobane su i pocetne temperature 30 i 300 i krajnja 5. Na velikoj instanci
   su bile losije, a na maloj je razlika bila neznatna.
+
+## 24. 12. 2026: drugi algoritam, tabu pretraga
+- Izabrano: tabu pretraga.
+- Zasto: koristi isti zapis i iste male promjene kao kaljenje, pa poredimo samo
+  nacin pretrage. Zabrana sprecava vracanje na rute koje smo upravo napustili.
+- Zabranjuje se ruta (tip vozila i redoslijed marketa) na 10 koraka,
+  osim ako daje novo najbolje rjesenje.
+- Ogranicenja: nedopustena promjena se odbacuje, kao i kod kaljenja.
+- Posteno poredjenje: oba algoritma imaju 100000 ocjena.
+- Sta nije radilo: sa 20 promjena po koraku tabu je na velikoj instanci bio znatno
+  losiji. Na probnim podacima isprobano je 20, 50, 100, 200 i 400 promjena, pa je izabrano 100.
