@@ -39,7 +39,6 @@
   oznaka "Bingo HQ and LC".
 
 ## 24. 12. 2026: mala i velika instanca
-- Razmatrano: slucajan izbor marketa ili marketi najblizi centru za malu instancu.
 - Izabrano: mala ima 25 najblizih marketa, velika ima svih 120 ociscenih marketa.
 - Zasto: mala predstavlja lokalnu dostavu, a velika dostavu po cijeloj BiH.
   Izbor po udaljenosti uvijek daje iste markete, pa se moze ponoviti.
@@ -51,3 +50,34 @@
 - Kako: 121 lokacija podijeljena je u grupe po 40, pa se salje 16 manjih zahtjeva.
   Svaki dio se odmah snima, pa se nakon prekida nastavlja gdje se stalo.
 - Nedostatak: OSRM racuna vrijeme za automobil, pa za teretna vozila treba korekcija.
+
+- Rucna provjera od centra (OSRM / Google Maps):
+  - market 1: 2,4 km, 6 min / 2,5 km, 5 min
+  - market 25: 11,7 km, 18 min / 11,8 km, 17 min
+  - market 60: 122,3 km, 130 min / 126 km, 134 min
+  - market 90: 104,4 km, 97 min / 103 km, 91 min
+  - market 120: 309,6 km, 291 min / 304 km, 277 min
+- Zakljucak: kilometri se razlikuju najvise 5%, pa su OSRM podaci upotrebljivi.
+- Google Maps je ocitan dana 24.12. u 02:10 sati, prva ponudjena ruta, automobil.
+
+## 24. 12. 2026: podaci o marketima
+- Problem: kolicine, vremenski prozori, istovar i pristup nisu javno dostupni.
+- Razmatrano: potpuno slucajni podaci ili pravila po velicini marketa i naselju.
+- Izabrano: pravila, a slucajan izbor samo unutar njihovih granica, uz seed 2026.
+- Zasto: podaci su realni i obrazlozeni, a isti seed uvijek daje iste podatke.
+- Gusto naselje: bar 3 druga marketa na manje od 2 km. Tu se roba prima
+  rano ujutro, a do malih marketa smije samo kombi.
+- Istovar: 10 min + 3 min po paleti. Centar radi od 4 do 18 h.
+- Nedostatak: gustina marketa je samo procjena, ne gleda stvarnu sirinu ulica.
+
+## 24. 12. 2026: prvi algoritam, simulirano kaljenje
+- Izabrano: simulirano kaljenje.
+- Zasto: jednostavno je i moze izaci iz lokalnog minimuma, jer ponekad prihvata
+  i losije rjesenje. Penjanje uz brdo to ne moze. Kod genetskog algoritma
+  tesko je spojiti dva rjesenja, a da svaki market ostane posjecen tacno jednom.
+- Male promjene: premjestanje marketa, zamjena dva marketa, zamjena krajeva
+  dvije rute i promjena tipa vozila.
+- Ogranicenja: nedopustena promjena se odbacuje.
+- Parametri: temperatura od 100 do 1, 100000 ocjena. Na probnim podacima
+  isprobane su i pocetne temperature 30 i 300 i krajnja 5. Na velikoj instanci
+  su bile losije, a na maloj je razlika bila neznatna.
