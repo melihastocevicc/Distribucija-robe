@@ -9,48 +9,90 @@ from model import (ispisi, pocetno_rjesenje, provjeri, ruta_moze,
 # ---------- 1. MALE PROMJENE RJESENJA ----------
 # Svaka funkcija vraca rjecnik {broj rute: nova ruta}, samo za rute koje se mijenjaju
 
-def premjesti_market(inst, rjesenje, slucajno):
-    # Jedan market prelazi na drugo mjesto, mozda i u novo vozilo
-    a = slucajno.randrange(len(rjesenje))
-    tip_a, ruta_a = rjesenje[a]
-    market = slucajno.choice(ruta_a)
-    ostatak = [m for m in ruta_a if m != market]
+BROJ_BLISKIH = 15
 
-    b = slucajno.randrange(len(rjesenje) + 1)
-    if b == len(rjesenje):
-        return {a: (tip_a, ostatak), b: (slucajno.choice(list(inst["vozila"])), [market])}
-    if b == a:
-        mjesto = slucajno.randint(0, len(ostatak))
-        return {a: (tip_a, ostatak[:mjesto] + [market] + ostatak[mjesto:])}
+
+def dodaj_bliske(inst):
+    # Za svaki market pamtimo 15 najblizih marketa (racuna se samo jednom)
+    if "bliski" in inst:
+        return
+    marketi = range(1, len(inst["palete"]))
+    inst["bliski"] = [[]]
+    for a in marketi:
+        ostali = [b for b in marketi if b != a]
+        ostali.sort(key=lambda b: inst["km"][a][b])
+        inst["bliski"].append(ostali[:BROJ_BLISKIH])
+
+
+def nadji(rjesenje, market):
+    # Vraca broj rute i mjesto na kojem se market nalazi
+    for broj, (tip, marketi) in enumerate(rjesenje):
+        if market in marketi:
+            return broj, marketi.index(market)
+
+
+def izaberi_par(inst, rjesenje, slucajno):
+    # Slucajan market i jedan njemu blizak market
+    dodaj_bliske(inst)
+    broj = slucajno.randrange(len(rjesenje))
+    mjesto = slucajno.randrange(len(rjesenje[broj][1]))
+    blizak = slucajno.choice(inst["bliski"][rjesenje[broj][1][mjesto]])
+    return broj, mjesto, nadji(rjesenje, blizak)
+
+
+def premjesti_markete(inst, rjesenje, slucajno):
+    # Do tri uzastopna marketa prelaze pored bliskog marketa ili u novo vozilo
+    a, i, drugi = izaberi_par(inst, rjesenje, slucajno)
+    tip_a, ruta_a = rjesenje[a]
+    koliko = slucajno.randint(1, 3)
+    dio = ruta_a[i:i + koliko]
+    ostatak = ruta_a[:i] + ruta_a[i + koliko:]
+
+    if slucajno.random() < 0.1:
+        tip = slucajno.choice(list(inst["vozila"]))
+        return {a: (tip_a, ostatak), len(rjesenje): (tip, dio)}
+    if drugi is None:
+        return {}
+    b, j = drugi
+    blizak = rjesenje[b][1][j]
+    if blizak in dio:
+        return {}
     tip_b, ruta_b = rjesenje[b]
-    mjesto = slucajno.randint(0, len(ruta_b))
-    return {a: (tip_a, ostatak), b: (tip_b, ruta_b[:mjesto] + [market] + ruta_b[mjesto:])}
+    if a == b:
+        ruta_b = ostatak
+    mjesto = ruta_b.index(blizak) + slucajno.randint(0, 1)  # ispred ili iza
+    nova = ruta_b[:mjesto] + dio + ruta_b[mjesto:]
+    if a == b:
+        return {a: (tip_a, nova)}
+    return {a: (tip_a, ostatak), b: (tip_b, nova)}
 
 
 def zamijeni_markete(inst, rjesenje, slucajno):
-    # Dva marketa iz razlicitih ruta zamijene mjesta
-    if len(rjesenje) < 2:
+    # Market i njemu blizak market zamijene mjesta
+    a, i, drugi = izaberi_par(inst, rjesenje, slucajno)
+    if drugi is None:
         return {}
-    a, b = slucajno.sample(range(len(rjesenje)), 2)
+    b, j = drugi
     tip_a, ruta_a = rjesenje[a]
     tip_b, ruta_b = rjesenje[b]
-    i = slucajno.randrange(len(ruta_a))
-    j = slucajno.randrange(len(ruta_b))
+    if a == b:
+        nova = list(ruta_a)
+        nova[i], nova[j] = nova[j], nova[i]
+        return {a: (tip_a, nova)}
     return {a: (tip_a, ruta_a[:i] + [ruta_b[j]] + ruta_a[i + 1:]),
             b: (tip_b, ruta_b[:j] + [ruta_a[i]] + ruta_b[j + 1:])}
 
 
 def zamijeni_krajeve(inst, rjesenje, slucajno):
-    # Dvije rute se presijeku i zamijene zavrsne dijelove
-    if len(rjesenje) < 2:
+    # Poslije marketa nastavljamo bliskim marketom iz druge rute, a krajevi se zamijene
+    a, i, drugi = izaberi_par(inst, rjesenje, slucajno)
+    if drugi is None or drugi[0] == a:
         return {}
-    a, b = slucajno.sample(range(len(rjesenje)), 2)
+    b, j = drugi
     tip_a, ruta_a = rjesenje[a]
     tip_b, ruta_b = rjesenje[b]
-    i = slucajno.randint(0, len(ruta_a))
-    j = slucajno.randint(0, len(ruta_b))
-    return {a: (tip_a, ruta_a[:i] + ruta_b[j:]),
-            b: (tip_b, ruta_b[:j] + ruta_a[i:])}
+    return {a: (tip_a, ruta_a[:i + 1] + ruta_b[j:]),
+            b: (tip_b, ruta_b[:j] + ruta_a[i + 1:])}
 
 
 def promijeni_vozilo(inst, rjesenje, slucajno):
@@ -59,7 +101,7 @@ def promijeni_vozilo(inst, rjesenje, slucajno):
     return {a: (slucajno.choice(list(inst["vozila"])), rjesenje[a][1])}
 
 
-PROMJENE = [premjesti_market, zamijeni_markete, zamijeni_krajeve, promijeni_vozilo]
+PROMJENE = [premjesti_markete, zamijeni_markete, zamijeni_krajeve, promijeni_vozilo]
 
 
 def primijeni(rjesenje, promjene):

@@ -103,3 +103,13 @@
   Tabu prosjek 1930.81, najbolji 1872.74, najgori 2007.62.
 - Velika: kaljenje prosjek 12418.78, najbolji 11963.63, najgori 12814.47.
   Tabu prosjek 13024.65, najbolji 12755.55, najgori 13406.3.
+
+## 25. 12. 2026: benchmark i poboljsanje malih promjena
+- Prva verzija, 20 pokretanja, prosjek (kaljenje / tabu):
+  mala 1910,09 / 1930,81 KM, velika 12418,78 / 13024,65 KM.
+- Sta nije radilo: marketi su se premjestali na potpuno slucajna mjesta. Na benchmark
+  instancama rjesenja su bila uglavnom losija od objavljenih.
+- Izabrano: market se premjesta pored jednog od 15 najblizih marketa.
+- Zasto: grupisani, razbacani i mijesani kupci, uski i siroki prozori.
+- Provjera: objavljene rute za pet instanci kod nas daju isti trosak.
+- Benchmark ima 10 pokretanja, jer ima vise instanci.
