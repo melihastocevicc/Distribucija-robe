@@ -92,3 +92,14 @@
 - Posteno poredjenje: oba algoritma imaju 100000 ocjena.
 - Sta nije radilo: sa 20 promjena po koraku tabu je na velikoj instanci bio znatno
   losiji. Na probnim podacima isprobano je 20, 50, 100, 200 i 400 promjena, pa je izabrano 100.
+
+## 24. 12. 2026: poredjenje algoritama
+- Razmatrano: jedno pokretanje ili vise pokretanja s razlicitim seedom.
+- Izabrano: 20 pokretanja (seed 1 do 20), po 100000 ocjena za oba algoritma.
+- Zasto: jedno pokretanje zavisi od srece. Sa 20 se vide prosjek i rasipanje,
+  a cijelo poredjenje i dalje traje kratko, pa se lako ponovi.
+- Nedopustivo rjesenje se broji kao neuspjeh.
+- Mala: kaljenje prosjek 1919.09, najbolji 1873.16, najgori 1932.83.
+  Tabu prosjek 1930.81, najbolji 1872.74, najgori 2007.62.
+- Velika: kaljenje prosjek 12418.78, najbolji 11963.63, najgori 12814.47.
+  Tabu prosjek 13024.65, najbolji 12755.55, najgori 13406.3.

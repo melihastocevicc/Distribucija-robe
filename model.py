@@ -55,11 +55,27 @@ def duzina_rute(inst, marketi):
     return ukupno + km[prethodni][0]
 
 
+def vrijeme_rute(inst, marketi):
+    # Voznja i cekanje bez istovara, ako vozilo krene sto kasnije moze
+    stanice, povratak = raspored(inst, marketi)
+    najkasnije = povratak
+    sljedeci = 0
+    for market in reversed(marketi):
+        najkasnije -= inst["minute"][market][sljedeci] + inst["istovar"][market]
+        najkasnije = min(najkasnije, inst["do"][market])
+        sljedeci = market
+    polazak = najkasnije - inst["minute"][0][sljedeci]
+    return povratak - polazak - sum(inst["istovar"][m] for m in marketi)
+
+
 def trosak_rute(inst, tip, marketi):
     if not marketi:
         return 0
     vozilo = inst["vozila"][tip]
+    if inst.get("cilj") == "vrijeme":  # samo za Liu i Shen benchmark
+        return vozilo["fiksni"] + vrijeme_rute(inst, marketi)
     return vozilo["fiksni"] + vozilo["po_km"] * duzina_rute(inst, marketi)
+
 
 
 def ukupni_trosak(inst, rjesenje):

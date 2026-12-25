@@ -2,9 +2,10 @@
  "version": 0.6,
  "generator": "Overpass API 0.7.62.11 87bfad18",
  "osm3s": {
-  "timestamp_osm_base": "2026-12-24T00:24:05Z",
-  "timestamp_areas_base": "2026-12-23T19:10:32Z",
-  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  "timestamp_osm_base": "2026-12-19T08:35:25Z",
+  "timestamp_areas_base": "2026-12-18T01:08:45Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "note": "Served by backend: Overpass1"
  },
  "elements": [
   {
@@ -9379,14 +9380,14 @@
   {
    "type": "node",
    "id": 11074975105,
-   "lat": 44.768919,
-   "lon": 17.1991465,
+   "lat": 44.7689155,
+   "lon": 17.1991132,
    "tags": {
     "addr:city": "Banja Luka",
     "addr:housenumber": "8",
     "addr:postcode": "78000",
     "addr:street": "Novice Cerovića",
-    "name": "Kort",
+    "name": "Super Kort Borik",
     "opening_hours": "24/7",
     "shop": "supermarket"
    }
@@ -13083,8 +13084,7 @@
     "addr:street": "Ugljevik",
     "architect": "AG Ugljevik",
     "building": "yes",
-    "name": "Hipermarket Bingo",
-    "name:sr": "Хипермаркет Бинго",
+    "name": "Supermarket Bingo",
     "payment:cash": "yes",
     "payment:contactless": "yes",
     "payment:mastercard": "yes",
@@ -16546,6 +16546,35 @@
     "building": "yes",
     "name": "Tropic",
     "shop": "supermarket"
+   }
+  },
+  {
+   "type": "way",
+   "id": 874218852,
+   "center": {
+    "lat": 44.761929,
+    "lon": 17.1820476
+   },
+   "nodes": [
+    8138758490,
+    8138758491,
+    8138758492,
+    8138758493,
+    8138758490
+   ],
+   "tags": {
+    "addr:city": "Banja Luka",
+    "addr:housenumber": "99",
+    "addr:postcode": "78000",
+    "addr:street": "Skendera Kulenovića",
+    "building": "yes",
+    "contact:facebook": "mojMarket",
+    "contact:instagram": "mojmarket_bl",
+    "name": "Moj Market",
+    "opening_hours": "Mo-Sa 07:00-20:00; Su 07:00-16:00",
+    "phone": "+387 51 460790",
+    "shop": "supermarket",
+    "website": "https://www.mojmarket.ba/"
    }
   },
   {
