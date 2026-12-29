@@ -113,3 +113,8 @@
 - Zasto: grupisani, razbacani i mijesani kupci, uski i siroki prozori.
 - Provjera: objavljene rute za pet instanci kod nas daju isti trosak.
 - Benchmark ima 10 pokretanja, jer ima vise instanci.
+
+## 29. 12. 2026: README
+- Napisan README.md s uputom za pokretanje i ponavljanje eksperimenata, uz pomoc AI alata (Claude).
+- Dodan requirements.txt, da se biblioteke instaliraju jednom komandom.
+- Skripte za podatke su opisane, ali ih ne treba ponovo pokretati, jer bi se podaci s OpenStreetMapa promijenili.
