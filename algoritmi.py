@@ -36,7 +36,10 @@ def izaberi_par(inst, rjesenje, slucajno):
     dodaj_bliske(inst)
     broj = slucajno.randrange(len(rjesenje))
     mjesto = slucajno.randrange(len(rjesenje[broj][1]))
-    blizak = slucajno.choice(inst["bliski"][rjesenje[broj][1][mjesto]])
+    bliski = inst["bliski"][rjesenje[broj][1][mjesto]]
+    if not bliski:  # instanca ima samo jedan market
+        return broj, mjesto, None
+    blizak = slucajno.choice(bliski)
     return broj, mjesto, nadji(rjesenje, blizak)
 
 
@@ -135,6 +138,8 @@ def ocijeni(inst, rjesenje, promjene):
 def simulirano_kaljenje(inst, seed, broj_ocjena=100000, t_pocetna=100, t_krajnja=1):
     slucajno = random.Random(seed)
     trenutno = pocetno_rjesenje(inst)
+    if not trenutno:  # nijedan market se ne moze posjetiti
+        return trenutno
     trosak = ukupni_trosak(inst, trenutno)
     najbolje, najbolji_trosak = trenutno, trosak
 
@@ -161,6 +166,8 @@ def simulirano_kaljenje(inst, seed, broj_ocjena=100000, t_pocetna=100, t_krajnja
 def tabu_pretraga(inst, seed, broj_ocjena=100000, broj_susjeda=100, trajanje=10):
     slucajno = random.Random(seed)
     trenutno = pocetno_rjesenje(inst)
+    if not trenutno:  # nijedan market se ne moze posjetiti
+        return trenutno
     trosak = ukupni_trosak(inst, trenutno)
     najbolje, najbolji_trosak = trenutno, trosak
     zabranjeno = {}  # ruta -> do koje iteracije je zabranjena

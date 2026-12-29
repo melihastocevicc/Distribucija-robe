@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribucija robe po BiH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='leaflet.css', v=4) }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='stil.css', v=4) }}">
+</head>
+<body>
+
+<div id="platno">
+  <header class="tabla">
+    <h1>Distribucija robe po BiH</h1>
+    <dl id="brojke"></dl>
+  </header>
+
+  <!-- LIJEVO: instanca, algoritmi i vozila -->
+  <aside>
+    <section class="tabla" id="izbor">
+      <button data-vrsta="velika">Cijela BiH</button>
+      <button data-vrsta="mala">Okolina Tuzle</button>
+    </section>
+
+    <section class="tabla" id="dio_provjera" hidden>
+      <label for="benchmark">Poznati zadatak iz naučnih radova</label>
+      <select id="benchmark">
+        {% for naziv in benchmark %}<option>{{ naziv }}</option>{% endfor %}
+      </select>
+      <p id="opis"></p>
+    </section>
+
+    <section class="tabla" id="dio_nova" hidden>
+      <h2>Nova instanca</h2>
+      <fieldset>
+        <legend>Klik na mapu postavlja:</legend>
+        <label><input type="radio" name="klik" value="centar" checked> centar</label>
+        <label><input type="radio" name="klik" value="market"> market</label>
+      </fieldset>
+      <p>Ili neka aplikacija izabere stvarne Bingo markete. Ako centar nije postavljen, uzima se Bingo centar u Tuzli.</p>
+      <div class="polja">
+        <label>Broj marketa <input id="broj" type="number" min="1" max="{{ najvise }}" value="15"></label>
+        <label>U krugu od (km) <input id="krug" type="number" min="1" max="400" value="40"></label>
+        <button class="okvir" id="postavi">Postavi markete</button>
+        <button class="okvir" id="obrisi">Obriši sve</button>
+      </div>
+      <p>Ako broj vozila ostane prazan, bira se slučajno.</p>
+      <table id="vozila_nova">
+      <tr><th>Vozila</th>{% for v in vozila %}<th>{{ "tegljač" if v.tip == "tegljac" else v.tip }}</th>{% endfor %}</tr>
+      {% for polje, naslov, korak in [("broj", "Broj", 1), ("kapacitet", "Paleta stane", 1), ("fiksni", "KM po danu", 1), ("po_km", "KM po km", 0.01)] %}
+      <tr>
+        <th>{{ naslov }}</th>
+        {% for v in vozila %}
+        <td><input type="number" min="0" step="{{ korak }}" data-tip="{{ v.tip }}" data-polje="{{ polje }}" aria-label="{{ naslov }}, {{ v.tip }}"
+          {% if polje != "broj" %}value="{{ v[polje] }}"{% endif %}></td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+      <button class="zuto" id="izracunaj">Izračunaj rute</button>
+      <p class="poruka" role="status"></p>
+    </section>
+
+    <section class="tabla" id="dio_algoritmi">
+      <div id="algoritmi"></div>
+      <p class="poruka" role="status"></p>
+    </section>
+
+    <section class="tabla" id="dio_vozila" hidden><ul id="vozila"></ul></section>
+  </aside>
+
+  <!-- SREDINA: mapa i sat -->
+  <main>
+    <div id="mapa"></div>
+    <div id="cesta" hidden>
+      <button class="zuto" id="igra">Pokreni dan</button>
+      <output id="sat"></output>
+      <input id="doba_dana" type="range" aria-label="Doba dana">
+      <p id="stanje_puteva" role="status"></p>
+    </div>
+  </main>
+
+  <!-- DESNO: raspored i kašnjenja -->
+  <aside>
+    <section class="tabla" id="raspored" hidden></section>
+    <section class="tabla" id="dio_marketi" hidden>
+      <h2 id="naslov_marketa"></h2>
+      <p>Otvori market da uneseš njegove podatke. Prazna polja se popunjavaju slučajno.</p>
+      <div id="marketi"></div>
+    </section>
+    <section class="tabla" id="dio_kasnjenje" hidden>
+      <label for="kasnjenje">Ako sva vozila krenu kasnije: <b id="koliko_kasni"></b></label>
+      <input id="kasnjenje" type="range" min="0" max="240" step="15" value="0">
+      <p id="ko_kasni"></p>
+    </section>
+  </aside>
+</div>
+
+<!-- Na dnu stranice, ispod svega -->
+<footer id="meni">
+  <button data-vrsta="nova">Nova instanca</button>
+  <button data-vrsta="provjera">Provjera algoritama</button>
+  <button id="otvori_postavke">Postavke i poređenje</button>
+</footer>
+
+<dialog id="postavke" class="tabla" aria-labelledby="naslov_postavki">
+  <h2 id="naslov_postavki">Postavke algoritama</h2>
+  <div class="polja">
+    <label>Broj ocjena <input id="broj_ocjena" type="number" value="100000" step="10000"></label>
+    <label>Seed <input id="seed" type="number" value="1"></label>
+    <label>Kaljenje: početna temperatura <input id="t_pocetna" type="number" value="100"></label>
+    <label>Kaljenje: krajnja temperatura <input id="t_krajnja" type="number" value="1"></label>
+    <label>Tabu: broj susjeda <input id="broj_susjeda" type="number" value="100"></label>
+    <label>Tabu: trajanje zabrane <input id="trajanje" type="number" value="10"></label>
+  </div>
+  <table id="poredjenje"></table>
+  <div class="polja">
+    <button class="zuto" id="ponovo">Izračunaj ponovo</button>
+    <button class="okvir" id="zatvori">Zatvori</button>
+  </div>
+</dialog>
+
+<script src="{{ url_for('static', filename='leaflet.js', v=4) }}"></script>
+<script src="{{ url_for('static', filename='karta.js', v=4) }}"></script>
+<script src="{{ url_for('static', filename='skripta.js', v=4) }}"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+/* Izgled "Autoput": zelene i plave table na asfaltu, pismo Overpass */
+:root {
+  --zelena: #006b3f;
+  --plava: #0057a8;
+  --zuta: #ffcc00;
+  --crvena: #e3000f;
+  --asfalt: #33383c;
+  --obrub: #1e2a22;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--asfalt); color: #fff; font: 16px/1.4 Overpass, Arial, sans-serif; }
+h1, h2, p, dl, dd, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1 { font-size: 34px; font-weight: 900; line-height: 1.05; }
+h2 { font-size: 22px; font-weight: 700; line-height: 1.1; }
+small { font-size: 14px; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; text-align: left; padding: 0; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--zuta); outline-offset: 2px; }
+input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--zuta); cursor: pointer; }
+time, output, dd, table { font-variant-numeric: tabular-nums; }
+
+/* ---------- raspored stranice i table ---------- */
+#platno { display: grid; grid-template: auto minmax(0, 1fr) / 330px minmax(0, 1fr) 350px; gap: 16px; padding: 16px;
+          height: 100vh; min-height: 760px; }
+.tabla { background: var(--zelena); border: 3px solid #fff; border-radius: 12px; outline: 4px solid var(--zelena); margin: 4px; padding: 14px 18px; }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+aside { display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+#raspored, #dio_marketi { background: var(--plava); outline-color: var(--plava); }
+#raspored, #dio_marketi, #dio_vozila, #dio_nova { flex: 1; overflow-y: auto; }
+
+#brojke { display: flex; flex-wrap: wrap; gap: 12px 30px; }
+#brojke dt { font-size: 14px; }
+#brojke dd { font-size: 26px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+#brojke .tacno, #brojke .kasni { padding: 6px 14px; border-radius: 6px; background: var(--zuta); color: #111; }
+#brojke .kasni { background: var(--crvena); color: #fff; }
+
+/* ---------- instanca i algoritmi ---------- */
+#izbor { display: flex; padding: 0; }
+#izbor button { flex: 1; padding: 13px 10px; text-align: center; font-weight: 700; white-space: nowrap; }
+#izbor [aria-pressed=true] { background: #fff; color: var(--zelena); border-radius: 8px; }
+#dio_algoritmi { padding: 8px; }
+#algoritmi { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#algoritmi button { padding: 10px; border-radius: 6px; }
+#algoritmi [aria-pressed=true] { background: #fff; color: var(--zelena); }
+#algoritmi b { display: block; font-size: 24px; line-height: 1.2; }
+#algoritmi span, #algoritmi small { display: block; }
+
+/* ---------- vozila ---------- */
+#dio_vozila { padding: 4px; }
+#vozila li + li { border-top: 2px solid #fff5; }
+#vozila button { display: grid; grid-template-columns: 80px 1fr auto; gap: 2px 10px; align-items: center; width: 100%; padding: 9px 12px; border-radius: 6px; }
+#vozila [aria-pressed=true] { background: var(--plava); }
+.ime b, .ime small { display: block; }
+#vozila em { padding: 2px 7px; background: var(--crvena); font-style: normal; font-weight: 700; font-size: 14px; }
+.teret { grid-column: 2 / -1; display: flex; align-items: center; gap: 8px; }
+.teret small { flex: none; }
+.mjera { flex: 1; height: 8px; background: #fff4; }
+.mjera i { display: block; height: 100%; background: var(--boja); }
+
+/* ---------- raspored izabranog vozila ---------- */
+#raspored h2 { display: flex; align-items: center; gap: 10px; }
+#raspored h2 > * { white-space: nowrap; }
+#raspored h2 button { margin-left: auto; padding: 9px 11px; border: 2px solid; font-size: 14px; line-height: 1; }
+.sazetak { margin: 6px 0 12px; }
+#raspored li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding-bottom: 14px; }
+#raspored time { font-weight: 700; }
+#raspored li div { position: relative; padding-left: 20px; }
+#raspored li div::before { content: ""; position: absolute; left: 0; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--boja); }
+#raspored li:not(:last-child) div::after { content: ""; position: absolute; left: 4px; top: 16px; bottom: -19px; width: 3px; background: var(--boja); }
+#raspored li span { display: block; font-size: 14.5px; }
+#raspored .stanje { font-weight: 700; }
+#raspored .kasni .stanje { color: #ffd6d6; }
+
+#dio_kasnjenje { background: var(--zuta); outline-color: var(--zuta); border-color: #111; color: #111; }
+#dio_kasnjenje input { accent-color: #111; }
+#dio_kasnjenje label { display: block; }
+#dio_kasnjenje p { font-size: 15px; }
+
+/* ---------- mapa ---------- */
+main { display: flex; flex-direction: column; margin: 4px 0; }
+#mapa { flex: 1; min-height: 380px; border-radius: 12px 12px 0 0; background: var(--asfalt); font: 14px/1.3 Overpass, Arial, sans-serif; z-index: 0; }
+.bih { fill: #4f7d4a; fill-opacity: 1; stroke: #fff; stroke-width: 3; stroke-opacity: 1; cursor: grab; }
+.postavljanje .bih { cursor: crosshair; }
+.put { stroke: #8fb287; stroke-width: 1.2; stroke-opacity: 1; }
+.rijeka { stroke: #7cc4ea; stroke-width: 2; stroke-opacity: 1; }
+/* Podloga je crtana za cijelu drzavu, pa bi izbliza bila neprecizna */
+.blizu .put, .blizu .rijeka { display: none; }
+.obrub { stroke: var(--obrub); stroke-width: 8; stroke-opacity: .85; }
+.grad, .market, .centar, .na_putu { position: absolute; white-space: nowrap; }
+.grad, .market span { color: #fff; text-shadow: 0 0 3px #4f7d4a, 0 0 3px #4f7d4a, 0 0 3px #4f7d4a, 0 0 5px #4f7d4a; }
+.grad { font-weight: 500; transform: translate(-50%, -50%); }
+.market i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--boja, #fff); border: 2px solid var(--obrub); }
+.market span { display: none; position: absolute; left: 0; top: 7px; transform: translateX(-50%); font-weight: 700; }
+.blizu .market span, .market.izabran span { display: block; }
+.market.izabran i { left: -12px; top: -12px; width: 24px; height: 24px; background: var(--obrub); border: 3px solid var(--boja);
+                    text-align: center; font: 700 14px/20px Overpass, Arial, sans-serif; color: #fff; }
+.market.izabran span { top: 12px; }
+.market.kasni i { background: var(--crvena); border-color: #fff; outline: 2px solid var(--crvena); }
+.centar svg { position: absolute; left: -16px; top: -18px; fill: var(--zuta); stroke: #111; stroke-width: 2; }
+.centar b { position: absolute; left: 20px; top: -28px; padding: 2px 6px; background: var(--zuta); color: #111; }
+.vozilo { display: block; flex: none; overflow: visible; }
+.tijelo { stroke: var(--obrub); stroke-width: 2.5; paint-order: stroke; }
+.crte { stroke: #0003; fill: none; }
+.na_putu .vozilo { position: absolute; left: -26px; top: -24px; width: 52px; height: 27px; }
+.na_putu.izabran .vozilo { left: -37px; top: -34px; width: 74px; height: 38px; }
+.na_putu.lijevo .vozilo { transform: scaleX(-1); }
+.na_putu.u_centru { display: none; }
+.leaflet-container .leaflet-bar { border: 0; }
+.leaflet-container .leaflet-bar a { width: 38px; height: 38px; line-height: 38px; border: 0; background: var(--zelena); color: #fff; }
+.leaflet-tooltip { font: 14px/1.4 Overpass, Arial, sans-serif; color: #111; }
+
+/* Cesta ispod mape: isprekidana linija, sat i klizac */
+#cesta { display: grid; grid-template-columns: auto auto 1fr; gap: 0 14px; align-items: center; padding: 20px 16px 12px; border-radius: 0 0 12px 12px;
+         background: #1b1e20 linear-gradient(90deg, #fff 60%, #0000 0) 0 6px / 60px 4px repeat-x; }
+#igra { min-width: 124px; }
+#sat { min-width: 78px; font-size: 28px; font-weight: 700; line-height: 1; }
+#stanje_puteva { grid-column: 1 / -1; font-size: 14px; }
+
+/* ---------- obrasci i prozor s postavkama ---------- */
+.zuto { padding: 11px 16px; border-radius: 6px; background: var(--zuta); color: #111; font-weight: 700; text-align: center; }
+.zuto:hover { background: #ffdd55; }
+.okvir { padding: 9px 10px; border: 2px solid #fff; border-radius: 6px; font-weight: 700; text-align: center; }
+.okvir:hover { background: #fff; color: var(--zelena); }
+#izracunaj { width: 100%; margin-top: 14px; }
+#dio_nova p, #opis { margin: 8px 0; font-size: 15px; }
+#opis { margin-bottom: 0; }
+fieldset { border: 0; margin: 8px 0 0; padding: 0; }
+fieldset label { margin-right: 16px; }
+input[type=radio] { accent-color: var(--zuta); }
+select, input[type=number], input[type=time] { width: 100%; padding: 8px 8px 6px; border: 0; border-radius: 6px; background: #fff; color: #111; font: inherit; }
+.polja { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; align-items: end; }
+.polja label { font-size: 15px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-weight: 400; }
+tr:first-child th { font-weight: 700; }
+#vozila_nova th, #vozila_nova td { padding: 3px 0 3px 6px; }
+#vozila_nova th:first-child { padding-left: 0; }
+#vozila_nova td { width: 24%; }
+#vozila_nova input { padding: 7px 4px 5px 6px; appearance: textfield; }
+.poruka { padding: 8px 4px 2px; font-size: 15px; }
+.poruka:empty, #stanje_puteva:empty { display: none; }
+.greska { margin: 6px 0; padding: 8px 10px; border-radius: 6px; background: var(--crvena); }
+#dio_marketi p { margin: 6px 0; font-size: 15px; }
+#marketi details { border-top: 2px solid #fff5; }
+summary { cursor: pointer; padding: 8px 0; font-weight: 700; }
+summary small { font-weight: 400; }
+dialog { width: min(560px, calc(100% - 32px)); margin: auto !important; color: #fff; }
+dialog::backdrop { background: #000a; }
+#poredjenje:not(:empty) { margin: 18px 0; }
+#poredjenje th, #poredjenje td { padding: 6px 8px 6px 0; border-bottom: 2px solid #fff5; vertical-align: top; }
+
+/* ---------- dno stranice ---------- */
+#meni { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 0 22px 20px; }
+#meni button { padding: 6px 0; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+#meni button:hover, #meni [aria-pressed=true] { color: var(--zuta); }
+
+/* ---------- manji ekrani: sve jedno ispod drugog ---------- */
+@media (max-width: 1080px) {
+  #platno { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  header { order: -2; }
+  main { order: -1; }
+  aside, aside .tabla { overflow: visible; }
+  aside .tabla { flex: none; }
+  #mapa { flex: none; height: 68vw; min-height: 400px; max-height: 640px; }
+}
+@media (max-width: 560px) {
+  #cesta { grid-template-columns: auto 1fr; }
+  #doba_dana { grid-column: 1 / -1; }
+  .na_putu .vozilo { width: 36px; height: 19px; left: -18px; top: -18px; }
+  .na_putu.izabran .vozilo { width: 52px; height: 27px; left: -26px; top: -26px; }
+  .centar b { display: none; }
+}
