@@ -118,3 +118,8 @@
 - Napisan README.md s uputom za pokretanje i ponavljanje eksperimenata, uz pomoc AI alata (Claude).
 - Dodan requirements.txt, da se biblioteke instaliraju jednom komandom.
 - Skripte za podatke su opisane, ali ih ne treba ponovo pokretati, jer bi se podaci s OpenStreetMapa promijenili.
+
+## 29. 12. 2026: dokumentacija podataka
+- Napisan PODACI.md: izvori, datumi preuzimanja, provjera udaljenosti, pravila i format.
+- Preuzeti podaci su odvojeni od pretpostavki, da se vidi sta je stvarno, a sta smo odredili sami.
+- Obrisan postavi_dizajn.py, jer je sluzio samo za jednokratno postavljanje izgleda.
