@@ -21,6 +21,8 @@
 Lokacije i udaljenosti nije napravio AI. Preuzete su iz javnih izvora navedenih u
 `PODACI.md`.
 
+| Seminarski rad | tekst je pripremio Claude na osnovu mojih podataka i rezultata, ja sam ga pregledala i ispravila |
+
 ## Šta sam uradila sama
 
 - Izabrala sam da projekat koristi samo Bingo markete.
