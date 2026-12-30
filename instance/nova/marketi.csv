@@ -1,0 +1,11 @@
+﻿rb,velicina,gusto,palete,od,do,istovar,vozila
+1,mali,ne,1,420,840,13,kombi kamion
+2,mali,ne,2,420,840,16,kombi kamion
+3,srednji,da,4,300,540,22,kombi kamion
+4,srednji,ne,6,420,840,28,kombi kamion tegljac
+5,srednji,da,3,360,600,19,kombi kamion
+6,mali,da,1,300,540,13,kombi
+7,veliki,da,8,300,540,34,kombi kamion tegljac
+8,mali,da,3,300,540,19,kombi
+9,veliki,ne,14,480,900,52,kombi kamion tegljac
+10,mali,ne,1,420,840,13,kombi kamion
