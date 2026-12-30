@@ -184,3 +184,8 @@
 - Preuzeti podaci su odvojeni od pretpostavki, da se vidi sta je stvarno, a sta smo odredili sami.
 - Obrisan postavi_dizajn.py, jer je sluzio samo za jednokratno postavljanje izgleda.
 
+## 30. 12. 2026: aplikacija u browseru
+- Razmatrano: samo pokretanje na racunaru ili i javni link.
+- Izabrano: i javni link, preko GitHub Pages.
+- Problem: GitHub Pages ne moze pokretati Python server.
+- Rjesenje: isti Python kod radi u browseru, pomocu alata Pyodide. Algoritmi nisu mijenjani.
