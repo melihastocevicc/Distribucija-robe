@@ -110,7 +110,24 @@
 - Sta nije radilo: marketi su se premjestali na potpuno slucajna mjesta. Na benchmark
   instancama rjesenja su bila uglavnom losija od objavljenih.
 - Izabrano: market se premjesta pored jednog od 15 najblizih marketa.
-- Zasto: grupisani, razbacani i mijesani kupci, uski i siroki prozori.
+- Benchmark: C101, C208, R101, R208, RC108 (jedan tip vozila)
+  i C101A, R101A, RC208A (heterogena flota, Liu i Shen, troskovi A).
+- Zasto te instance: grupisani, razbacani i mijesani kupci, uski i siroki prozori.
+- Druga verzija, 20 pokretanja, prosjek (kaljenje / tabu):
+  mala 1917,21 / 1938,46 KM, velika 12126,66 / 12630,61 KM.
+- Koliko je prosjek losiji od objavljenog, u procentima:
+
+| Instanca | Kaljenje prije | Tabu prije | Kaljenje poslije | Tabu poslije |
+|---|---|---|---|---|
+| C101 | 38,7 | 52,9 | 0,0 | 7,9 |
+| C208 | 31,9 | 44,4 | 2,6 | 3,8 |
+| R101 | 6,8 | 15,3 | 2,4 | 4,6 |
+| R208 | 27,6 | 33,7 | 10,7 | 13,0 |
+| RC108 | 23,1 | 36,8 | 10,4 | 10,3 |
+| C101A | 20,5 | 38,3 | 14,2 | 30,7 |
+| R101A | 18,4 | 26,1 | 12,3 | 18,5 |
+| RC208A | 11,7 | 18,9 | 7,0 | 7,5 |
+
 - Provjera: objavljene rute za pet instanci kod nas daju isti trosak.
 - Benchmark ima 10 pokretanja, jer ima vise instanci.
 
