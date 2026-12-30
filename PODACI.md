@@ -22,7 +22,7 @@ Obje instance imaju dopustivo rješenje: oba algoritma su ga našla u svih 20 po
 **Marketi**
 - Izvor: OpenStreetMap, preko Overpass servisa, objekti `shop=supermarket` u granicama
   BiH. Preuzeto 24. 12. 2026.
-- Preuzeto je 1156 supermarketa, od toga 129 Bingo marketa (naziv ili brend sadrži
+- Preuzeto je 1157 supermarketa, od toga 129 Bingo marketa (naziv ili brend sadrži
   „bingo“).
 - Kad su dva Binga bliža od 200 m, zadržan je jedan, jer je vjerovatno isti market
   upisan dva puta. Ostalo je 120 marketa.
