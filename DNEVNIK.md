@@ -39,7 +39,7 @@
   oznaka "Bingo HQ and LC".
 
 ## 24. 12. 2026: mala i velika instanca
-- Izabrano: mala ima 25 najblizih marketa, velika ima svih 120 ociscenih marketa.
+- Izabrano: mala ima 25 najblizih marketa, velika ima svih 120 ociscenih marketa, a kasnije je smanjena na 104.
 - Zasto: mala predstavlja lokalnu dostavu, a velika dostavu po cijeloj BiH.
   Izbor po udaljenosti uvijek daje iste markete, pa se moze ponoviti.
 - Napomena: vazdusna udaljenost koristi se samo za ovaj izbor, a ne za rute.
