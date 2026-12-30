@@ -23,6 +23,7 @@ Lokacije i udaljenosti nije napravio AI. Preuzete su iz javnih izvora navedenih 
 
 | Seminarski rad | tekst je pripremio Claude na osnovu mojih podataka i rezultata, ja sam ga pregledala i ispravila |
 
+
 ## Šta sam uradila sama
 
 - Izabrala sam da projekat koristi samo Bingo markete.
@@ -48,4 +49,4 @@ Lokacije i udaljenosti nije napravio AI. Preuzete su iz javnih izvora navedenih 
 - Objavljene rute za pet benchmark instanci u mom programu daju objavljeni trošak.
 - Udaljenosti su upoređene s vazdušnim i s pet ruta na Google Maps.
 
-Pregledala sam kod i tekstove u repozitoriju i mogu ih objasniti.
+| Verzija aplikacije u browseru | kod je napisao Claude |
