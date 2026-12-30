@@ -132,6 +132,10 @@ Gorivo po km = potrošnja / 100 × 3,40 KM.
 - Datoteke su u folderu `benchmark/`. Adresa s koje su preuzete i najbolja objavljena
   rješenja su u `benchmark.py`.
 
+- Izvor najboljih rješenja za C101, C208, R101, R208 i RC108: `.sol` datoteke iz iste zbirke.
+- Izvor najboljih rješenja za C101A, R101A i RC208A: Koc, Bektas, Jabali, Laporte (2015),
+  Computers & Operations Research 64, 11-27.
+
 ## 7. Format
 
 Sve tabele su CSV sa zarezom, a decimale se pišu s tačkom. Lokacija 0 je uvijek centar.
