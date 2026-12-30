@@ -124,7 +124,3 @@
 - Preuzeti podaci su odvojeni od pretpostavki, da se vidi sta je stvarno, a sta smo odredili sami.
 - Obrisan postavi_dizajn.py, jer je sluzio samo za jednokratno postavljanje izgleda.
 
-## 29. 12. 2026: dokumentacija podataka
-- Napisan PODACI.md: izvori, datumi preuzimanja, provjera udaljenosti, pravila i format.
-- Preuzeti podaci su odvojeni od pretpostavki, da se vidi sta je stvarno, a sta smo odredili sami.
-- Obrisan postavi_dizajn.py, jer je sluzio samo za jednokratno postavljanje izgleda.
