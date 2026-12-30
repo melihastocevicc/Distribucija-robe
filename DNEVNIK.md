@@ -70,6 +70,27 @@
 - Istovar: 10 min + 3 min po paleti. Centar radi od 4 do 18 h.
 - Nedostatak: gustina marketa je samo procjena, ne gleda stvarnu sirinu ulica.
 
+## 24. 12. 2026: granica udaljenosti i brzina teretnih vozila
+- Razmatrano: svih 120 marketa ili granica voznje tamo i nazad od 6, 7 ili 8 sati.
+- Izabrano: najvise 7 sati automobilom, ostaju 104 marketa.
+- Zasto: sa 6 h ostaje samo 99 marketa. Sa 8 h voznja teretnim vozilom traje 10 h,
+  sto je vise od 9 h dnevne voznje (Uredba EU 561/2006).
+- Pretpostavka: teretno vozilo je 25% sporije, pa se vremena mnoze sa 1,25.
+
+## 24. 12. 2026: vozila
+- Razmatrano: dva ili tri tipa vozila.
+- Izabrano: kombi (5 paleta), kamion (18) i tegljac (33).
+- Trosak po km: 0,47 / 0,93 / 1,43 KM. Fiksni trosak: 100 / 160 / 240 KM.
+- Broj vozila: mala 8/5/4, velika 16/20/18. Roba zauzima oko 60% kapaciteta.
+- Pretpostavljeno: kapacitet i potrosnja kombija, odrzavanje i fiksni troskovi.
+
+## 24. 12. 2026: zapis rjesenja i pocetno rjesenje
+- Zapis: lista ruta, svaka je par (tip vozila, redoslijed marketa).
+- Zasto: odmah se vide vozilo i redoslijed, pa se lako mijenja i provjerava.
+- Ogranicenja: razmatrano je kaznjavanje u funkciji cilja, ali tada treba birati
+  velicinu kazne. Izabrano je odbacivanje nedopustenih promjena.
+- Pocetno rjesenje: market se ubacuje tamo gdje najmanje povecava trosak.
+
 ## 24. 12. 2026: prvi algoritam, simulirano kaljenje
 - Izabrano: simulirano kaljenje.
 - Zasto: jednostavno je i moze izaci iz lokalnog minimuma, jer ponekad prihvata
@@ -130,6 +151,28 @@
 
 - Provjera: objavljene rute za pet instanci kod nas daju isti trosak.
 - Benchmark ima 10 pokretanja, jer ima vise instanci.
+
+## 25. 12. 2026: zakljucak poredjenja
+- Mala: algoritmi su podjednaki (kaljenje bolje 9, tabu 11 puta od 20).
+- Velika: kaljenje je bolje 18 od 20 puta.
+- Benchmark: kaljenje ima bolji prosjek na 7 od 8 instanci, na RC108 su skoro isti.
+- Gdje zakazuje: heterogena flota s uskim prozorima (C101A, R101A), 12 do 31% losije.
+- Moguci razlog: za drugaciji sastav flote treba promijeniti vise ruta odjednom,
+  a nase male promjene mijenjaju najvise dvije.
+
+## 25. 12. 2026: aplikacija i nova instanca
+- Razmatrano: Streamlit i Flask s Leaflet mapom. Izabrano: Flask i Leaflet.
+- Zasto: Flask koristi postojeci Python kod, a Leaflet podrzava klik na mapu.
+- Automatsko postavljanje bira stvarne Bingo markete, a ne slucajne tacke.
+- Najvise 80 marketa, da sve stane u jedan zahtjev prema OSRM servisu.
+
+## 29. 12. 2026: izgled aplikacije
+- Izmedju 15 prijedloga napravljenih uz AI izabran je "Autoput".
+- Prva ugradnja nije bila kao prijedlog, pa je uradjena ponovo.
+- Mapa prikazuje samo BiH, a dodana su i kretanje vozila i kasnjenja.
+
+## 29. 12. 2026: izjava o AI
+- Napisana IZJAVA_AI.md: alati, dijelovi za koje su koristeni i sta je odbaceno.
 
 ## 29. 12. 2026: README
 - Napisan README.md s uputom za pokretanje i ponavljanje eksperimenata, uz pomoc AI alata (Claude).
