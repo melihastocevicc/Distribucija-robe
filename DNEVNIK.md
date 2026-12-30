@@ -10,7 +10,7 @@
 ## 24. 12. 2026: izvor lokacija
 - Razmatrano: Overpass server i gotova datoteka za BiH s Geofabrika.
   Oba koriste OpenStreetMap podatke.
-- Izabrano: Overpass. Preuzeto je 1156 supermarketa.
+- Izabrano: Overpass. Preuzeto je 1157 supermarketa.
 - Zašto: podaci su stvarni i javno dostupni, a skripta ih preuzima
   direktno. Snimljeni su, pa server više ne treba.
 - Šta nije radilo: server je prvo vraćao grešku 502. Skripta je zato
