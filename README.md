@@ -7,6 +7,11 @@ određuje koje vozilo ide do kojih marketa i kojim redom, tako da roba stigne na
 vrijeme, a ukupni trošak bude što manji. Problem rješavaju dva algoritma:
 **simulirano kaljenje** i **tabu pretraga**.
 
+**Aplikacija radi i bez instalacije: https://melihastocevicc.github.io/Distribucija-robe/**
+
+Tu isti Python kod radi u browseru, pomoću alata [Pyodide](https://pyodide.org). Stranica se sama
+objavi poslije svakog `git push` (folder `online/` i `.github/workflows/stranica.yml`).
+
 ## Pokretanje na Windowsu
 
 Potreban je Python 3.13. Komande se pokreću u PowerShellu, u folderu projekta.

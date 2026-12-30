@@ -1,0 +1,33 @@
+# Objavljuje aplikaciju na GitHub Pages poslije svakog git push na main
+name: Stranica
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  objavi:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.objava.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python online/napravi_stranicu.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: stranica
+      - id: objava
+        uses: actions/deploy-pages@v5
