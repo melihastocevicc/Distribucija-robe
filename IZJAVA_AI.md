@@ -50,3 +50,5 @@ Lokacije i udaljenosti nije napravio AI. Preuzete su iz javnih izvora navedenih 
 - Udaljenosti su upoređene s vazdušnim i s pet ruta na Google Maps.
 
 | Verzija aplikacije u browseru | kod je napisao Claude |
+
+| Seminarski rad - tekst je djelimično pripremio Claude na osnovu podataka i rezultata iz projekta, ja sam ih pregledala |
