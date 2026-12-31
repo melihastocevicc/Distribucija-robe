@@ -17,14 +17,24 @@ koja su ovdje obrazložena.
 Obje instance imaju dopustivo rješenje: oba algoritma su ga našla u svih 20 pokretanja
 (`rezultati/vlastite_instance.csv`).
 
-## 24. 12. 2026: izvor lokacija
-- Razmatrano: Overpass server i gotova datoteka za BiH s Geofabrika.
-  Oba koriste OpenStreetMap podatke.
-- Izabrano: Overpass. Preuzeto je 1157 supermarketa.
-- Zašto: podaci su stvarni i javno dostupni, a skripta ih preuzima
-  direktno. Snimljeni su, pa server više ne treba.
-- Šta nije radilo: server je prvo vraćao grešku 502. Skripta je zato
-  dobila ponavljanje pokušaja i rezervni server.
+## 2. Lokacije
+
+**Marketi**
+- Izvor: OpenStreetMap, preko Overpass servisa, objekti `shop=supermarket` u granicama
+  BiH. Preuzeto 24. 12. 2026.
+- Preuzeto je 1156 supermarketa, od toga 129 Bingo marketa (naziv ili brend sadrži
+  „bingo“).
+- Kad su dva Binga bliža od 200 m, zadržan je jedan, jer je vjerovatno isti market
+  upisan dva puta. Ostalo je 120 marketa.
+- OpenStreetMap uređuju volonteri, pa neki market može nedostajati. Mnogim marketima
+  nedostaju grad i ulica. Ta polja su ostavljena prazna, a za računanje se koriste
+  koordinate.
+
+**Distributivni centar**
+- Bingo, Bosanska Poljana bb, Tuzla (44.514447, 18.584353).
+- Adresa je iz medijskih objava, a koordinate su očitane s Google Maps.
+
+
 
 ## 24. 12. 2026: izbor lanca
 - Razmatrano: Bingo i Konzum
