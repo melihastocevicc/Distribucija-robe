@@ -1,11 +1,21 @@
-# Dnevnik odluka
+# Dokumentacija podataka
 
-## 23. 12. 2026: izbor jezika i priprema
-- Razmatrano: Python, VS Code i Git
-- Izabrano: Python, VS Code i Git.
-- Šta nije radilo: PowerShell je blokirao aktiviranje .venv, pa koristim
-  Command Prompt. Stari folder je bio vezan za obrisani GitHub repozitorij,
-  pa sam počela u novom folderu.
+Lokacije, udaljenosti i vremena vožnje su preuzeti. Količine robe, vremenski prozori,
+istovar, ograničenja pristupa i flota nisu javno dostupni, pa su određeni po pravilima
+koja su ovdje obrazložena.
+
+## 1. Instance
+
+| | Mala | Velika |
+|---|---|---|
+| Marketi | 25 | 104 |
+| Koji marketi | 25 najbližih centru | svi do kojih se može otići i vratiti za najviše 7 h automobilom |
+| Ukupno paleta | 159 | 640 |
+| Kombi / kamion / tegljač | 8 / 5 / 4 | 16 / 20 / 18 |
+| Kapacitet svih vozila | 262 palete | 1034 palete |
+
+Obje instance imaju dopustivo rješenje: oba algoritma su ga našla u svih 20 pokretanja
+(`rezultati/vlastite_instance.csv`).
 
 ## 24. 12. 2026: izvor lokacija
 - Razmatrano: Overpass server i gotova datoteka za BiH s Geofabrika.
