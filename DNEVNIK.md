@@ -189,3 +189,9 @@
 - Izabrano: i javni link, preko GitHub Pages.
 - Problem: GitHub Pages ne moze pokretati Python server.
 - Rjesenje: isti Python kod radi u browseru, pomocu alata Pyodide. Algoritmi nisu mijenjani.
+
+## 31. 12. 2026: dodatna analiza
+- Pitanje: je li razlika algoritama slucajna i koliko rezultat zavisi od parametara.
+- Uradjeno: permutacijski test i benchmark s drugim parametrima (analiza.py).
+- Rezultat: kaljenje je pouzdano bolje na C101, R101, C101A i R101A. Na ostale cetiri razlika nije pouzdana.
+- Tabu sa 400 promjena je u prosjeku bolji nego sa 100. Parametri nisu mijenjani, jer bi tada bili birani na istim pokretanjima na kojima se algoritmi porede.
