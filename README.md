@@ -11,6 +11,8 @@ vrijeme, a ukupni trošak bude što manji. Problem rješavaju dva algoritma:
 
 **Seminarski rad: [docs/seminarski-rad-distribucija-robe-BiH.pdf](docs/seminarski-rad-distribucija-robe-BiH.pdf)**
 
+**Video prikaz aplikacije: [YouTube]https://youtu.be/-P34Sx_EkPk**
+
 Tu isti Python kod radi u browseru, pomoću alata [Pyodide](https://pyodide.org). Stranica se sama
 objavi poslije svakog `git push` (folder `online/` i `.github/workflows/stranica.yml`).
 
