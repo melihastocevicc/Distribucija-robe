@@ -1,74 +1,29 @@
-# Dokumentacija podataka
+# Dnevnik odluka
 
-Lokacije, udaljenosti i vremena vožnje su preuzeti. Količine robe, vremenski prozori,
-istovar, ograničenja pristupa i flota nisu javno dostupni, pa su određeni po pravilima
-koja su ovdje obrazložena.
-
-## 1. Instance
-
-| | Mala | Velika |
-|---|---|---|
-| Marketi | 25 | 104 |
-| Koji marketi | 25 najbližih centru | svi do kojih se može otići i vratiti za najviše 7 h automobilom |
-| Ukupno paleta | 159 | 640 |
-| Kombi / kamion / tegljač | 8 / 5 / 4 | 16 / 20 / 18 |
-| Kapacitet svih vozila | 262 palete | 1034 palete |
-
-Obje instance imaju dopustivo rješenje: oba algoritma su ga našla u svih 20 pokretanja
-(`rezultati/vlastite_instance.csv`).
-
-## 2. Lokacije
-
-**Marketi**
-- Izvor: OpenStreetMap, preko Overpass servisa, objekti `shop=supermarket` u granicama
-  BiH. Preuzeto 24. 12. 2026.
-- Preuzeto je 1156 supermarketa, od toga 129 Bingo marketa (naziv ili brend sadrži
-  „bingo“).
-- Kad su dva Binga bliža od 200 m, zadržan je jedan, jer je vjerovatno isti market
-  upisan dva puta. Ostalo je 120 marketa.
-- OpenStreetMap uređuju volonteri, pa neki market može nedostajati. Mnogim marketima
-  nedostaju grad i ulica. Ta polja su ostavljena prazna, a za računanje se koriste
-  koordinate.
-
-**Distributivni centar**
-- Bingo, Bosanska Poljana bb, Tuzla (44.514447, 18.584353).
-- Adresa je iz medijskih objava, a koordinate su očitane s Google Maps.
+## 23. 12. 2026: izbor jezika i priprema
+- Izabrano: Python, VS Code i Git.
 
 
+## 24. 12. 2026: izvor lokacija
+- Razmatrano: Overpass server i gotova datoteka za BiH s Geofabrika.
+  Oba koriste OpenStreetMap podatke.
+- Izabrano: Overpass. Preuzeto je 1157 supermarketa.
+- Zašto: podaci su stvarni i javno dostupni, a skripta ih preuzima
+  direktno. Snimljeni su, pa server više ne treba.
 
-## 3. Udaljenosti i vremena vožnje
+## 24. 12. 2026: izbor lanca
+- Izabrano: Bingo, 129 marketa.
+- Zašto: ima ih dovoljno za obje instance.
+- Šta nije radilo: većini marketa na mapi fali adresa (100 je bez grada,
+  96 bez ulice). Polja su ostala prazna, koristim koordinate.
 
-- Izvor: OSRM servis (router.project-osrm.org), koji računa po stvarnim putevima iz
-  OpenStreetMapa. Preuzeto 24. 12. 2026.
-- Udaljenost i vrijeme od A do B i od B do A su posebni podaci i mogu se razlikovati.
-- OSRM računa vrijeme za automobil. Pretpostavka je da teretno vozilo vozi 25% duže, pa
-  su vremena u instancama pomnožena sa 1,25.
-- Marketi do kojih vožnja tamo i nazad traje više od 7 h automobilom su izostavljeni.
-  Sa 7 h je najduža vožnja teretnim vozilom 8,7 h, što je ispod 9 h dnevne vožnje iz
-  Uredbe EU 561/2006.
-
-
-### Provjera
-
-Poređenje s vazdušnom udaljenošću (`provjeriMatrice.py`), 14.382 para:
-
-- cesta je u prosjeku 1,53 puta duža od vazdušne linije (od 1,02 do 3,53),
-- nijedna cesta nije kraća od vazdušne linije,
-- prosječna brzina automobila je 56,3 km/h.
-
-Ručna provjera pet ruta od centra, Google Maps, automobil, prva ponuđena ruta. Redni
-brojevi su iz `podaci/lokacije_velika.csv`:
-
-| Market | OSRM | Google Maps |
-|---|---|---|
-| 1 | 2,4 km, 6 min | 2,5 km, 5 min |
-| 25 | 11,7 km, 18 min | 11,8 km, 17 min |
-| 60 | 122,3 km, 130 min | 126 km, 134 min |
-| 90 | 104,4 km, 97 min | 103 km, 91 min |
-| 120 | 309,6 km, 291 min | 304 km, 277 min |
-
-Kilometri se razlikuju najviše 5%, pa su podaci upotrebljivi.
-
+## 24. 12. 2026: dupli marketi
+- Razmatrano: zadržati sve markete ili izostaviti one koji su preblizu.
+- Izabrano: unutar 200 m ostaje samo jedan Bingo.
+- Zašto: isti market je nekad ucrtan dvaput. Bolje je izostaviti jedan
+  stvarni market nego zadržati jedan koji ne postoji.
+- Rezultat: nađeno 9 bliskih parova. Prije čišćenja 129 marketa,
+  poslije 120.
 - Mana: moguće je da je izostavljena i neka stvarna prodavnica.
 ## 24. 12. 2026: distributivni centar
 - Razmatrano: Bingo centar u Tuzli i Bingo centar u Sarajevu.
@@ -178,7 +133,7 @@ Kilometri se razlikuju najviše 5%, pa su podaci upotrebljivi.
 - Koliko je prosjek losiji od objavljenog, u procentima:
 
 | Instanca | Kaljenje prije | Tabu prije | Kaljenje poslije | Tabu poslije |
-|---|---|---|---|---|
+
 | C101 | 38,7 | 52,9 | 0,0 | 7,9 |
 | C208 | 31,9 | 44,4 | 2,6 | 3,8 |
 | R101 | 6,8 | 15,3 | 2,4 | 4,6 |
@@ -192,26 +147,21 @@ Kilometri se razlikuju najviše 5%, pa su podaci upotrebljivi.
 - Benchmark ima 10 pokretanja, jer ima vise instanci.
 
 ## 25. 12. 2026: zakljucak poredjenja
-- Mala: algoritmi su podjednaki (kaljenje bolje 9, tabu 11 puta od 20).
 - Velika: kaljenje je bolje 18 od 20 puta.
-- Benchmark: kaljenje ima bolji prosjek na 7 od 8 instanci, na RC108 su skoro isti.
-- Gdje zakazuje: heterogena flota s uskim prozorima (C101A, R101A), 12 do 31% losije.
+- Mala: tabu je bolji 11 puta, a kaljenje 9, ali kaljenje ima nizi prosjek.
+- Benchmark: kaljenje ima bolji prosjek na 7 od 8 instanci, a na RC108 su skoro isti.
+- Gdje zakazuje: najvise na C101A i R101A, gdje ima vise tipova vozila i prozori su uski.
 - Moguci razlog: za drugaciji sastav flote treba promijeniti vise ruta odjednom,
-  a nase male promjene mijenjaju najvise dvije.
+  a male promjene mijenjaju najvise dvije.
 
 ## 25. 12. 2026: aplikacija i nova instanca
-- Razmatrano: Streamlit i Flask s Leaflet mapom. Izabrano: Flask i Leaflet.
-- Zasto: Flask koristi postojeci Python kod, a Leaflet podrzava klik na mapu.
-- Automatsko postavljanje bira stvarne Bingo markete, a ne slucajne tacke.
-- Najvise 80 marketa, da sve stane u jedan zahtjev prema OSRM servisu.
+- Izabrano: Flask i Leaflet.
+- Zasto: Flask koristi postojeci Python kod, a na Leaflet mapi se market dodaje klikom.
+- Nova instanca uzima stvarne Bingo markete, najvise 80, da sve stane u jedan
+  zahtjev prema OSRM servisu.
 
-## 29. 12. 2026: izgled aplikacije
-- Izmedju 15 prijedloga napravljenih uz AI izabran je "Autoput".
-- Prva ugradnja nije bila kao prijedlog, pa je uradjena ponovo.
-- Mapa prikazuje samo BiH, a dodana su i kretanje vozila i kasnjenja.
 
-## 29. 12. 2026: izjava o AI
-- Napisana IZJAVA_AI.md: alati, dijelovi za koje su koristeni i sta je odbaceno.
+
 
 ## 29. 12. 2026: README
 - Napisan README.md s uputom za pokretanje i ponavljanje eksperimenata, uz pomoc AI alata (Claude).
@@ -223,14 +173,24 @@ Kilometri se razlikuju najviše 5%, pa su podaci upotrebljivi.
 - Preuzeti podaci su odvojeni od pretpostavki, da se vidi sta je stvarno, a sta smo odredili sami.
 - Obrisan postavi_dizajn.py, jer je sluzio samo za jednokratno postavljanje izgleda.
 
+## 29. 12. 2026: izjava o AI
+- Napisana IZJAVA_AI.md: koji alati su koristeni, za sta, i sta je odbaceno.
+
 ## 30. 12. 2026: aplikacija u browseru
 - Razmatrano: samo pokretanje na racunaru ili i javni link.
 - Izabrano: i javni link, preko GitHub Pages.
 - Problem: GitHub Pages ne moze pokretati Python server.
-- Rjesenje: isti Python kod radi u browseru, pomocu alata Pyodide. Algoritmi nisu mijenjani.
+- Rjesenje: isti Python kod radi u browseru, pomocu alata Pyodide.
 
 ## 31. 12. 2026: dodatna analiza
 - Pitanje: je li razlika algoritama slucajna i koliko rezultat zavisi od parametara.
 - Uradjeno: permutacijski test i benchmark s drugim parametrima (analiza.py).
-- Rezultat: kaljenje je pouzdano bolje na C101, R101, C101A i R101A. Na ostale cetiri razlika nije pouzdana.
-- Tabu sa 400 promjena je u prosjeku bolji nego sa 100. Parametri nisu mijenjani, jer bi tada bili birani na istim pokretanjima na kojima se algoritmi porede.
+- Granica za p je 0,005, jer je instanci deset (0,05 / 10).
+- Kaljenje je pouzdano bolje na velikoj, C101, R101, C101A i R101A.
+- Mala je granicni slucaj (p = 0,0267), a na ostale cetiri razlika nije pouzdana.
+- Tabu sa 400 promjena je u prosjeku bolji nego sa 100. Ostalo je 100, da se parametri
+  ne biraju na istim instancama na kojima se algoritmi porede.
+
+## 31. 12. 2026: seminarski rad
+- Napisan uz pomoc AI alata (Claude).
+
