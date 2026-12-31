@@ -1,0 +1,65 @@
+﻿instanca,varijanta,losije_posto
+C101,"kaljenje, T0=10",0.0
+C101,"kaljenje, T0=100",0.0
+C101,"kaljenje, T0=1000",3.5
+C101,"tabu, 20 promjena",64.4
+C101,"tabu, 100 promjena",7.9
+C101,"tabu, 400 promjena",1.2
+C101,"kaljenje, 30000 ocjena",18.6
+C101,"tabu, 30000 ocjena",16.5
+C208,"kaljenje, T0=10",1.1
+C208,"kaljenje, T0=100",2.6
+C208,"kaljenje, T0=1000",2.6
+C208,"tabu, 20 promjena",31.9
+C208,"tabu, 100 promjena",3.8
+C208,"tabu, 400 promjena",0.3
+C208,"kaljenje, 30000 ocjena",9.2
+C208,"tabu, 30000 ocjena",7.5
+R101,"kaljenje, T0=10",1.9
+R101,"kaljenje, T0=100",2.4
+R101,"kaljenje, T0=1000",3.2
+R101,"tabu, 20 promjena",18.0
+R101,"tabu, 100 promjena",4.6
+R101,"tabu, 400 promjena",3.2
+R101,"kaljenje, 30000 ocjena",6.0
+R101,"tabu, 30000 ocjena",6.5
+R208,"kaljenje, T0=10",7.7
+R208,"kaljenje, T0=100",10.7
+R208,"kaljenje, T0=1000",10.7
+R208,"tabu, 20 promjena",31.7
+R208,"tabu, 100 promjena",13.0
+R208,"tabu, 400 promjena",12.0
+R208,"kaljenje, 30000 ocjena",20.8
+R208,"tabu, 30000 ocjena",20.4
+RC108,"kaljenje, T0=10",7.7
+RC108,"kaljenje, T0=100",10.4
+RC108,"kaljenje, T0=1000",15.3
+RC108,"tabu, 20 promjena",32.8
+RC108,"tabu, 100 promjena",10.3
+RC108,"tabu, 400 promjena",10.4
+RC108,"kaljenje, 30000 ocjena",20.5
+RC108,"tabu, 30000 ocjena",17.4
+C101A,"kaljenje, T0=10",15.2
+C101A,"kaljenje, T0=100",14.2
+C101A,"kaljenje, T0=1000",16.4
+C101A,"tabu, 20 promjena",52.3
+C101A,"tabu, 100 promjena",30.7
+C101A,"tabu, 400 promjena",17.2
+C101A,"kaljenje, 30000 ocjena",22.9
+C101A,"tabu, 30000 ocjena",35.9
+R101A,"kaljenje, T0=10",25.5
+R101A,"kaljenje, T0=100",12.3
+R101A,"kaljenje, T0=1000",14.8
+R101A,"tabu, 20 promjena",32.1
+R101A,"tabu, 100 promjena",18.5
+R101A,"tabu, 400 promjena",31.6
+R101A,"kaljenje, 30000 ocjena",18.0
+R101A,"tabu, 30000 ocjena",27.9
+RC208A,"kaljenje, T0=10",7.1
+RC208A,"kaljenje, T0=100",7.0
+RC208A,"kaljenje, T0=1000",7.9
+RC208A,"tabu, 20 promjena",9.7
+RC208A,"tabu, 100 promjena",7.5
+RC208A,"tabu, 400 promjena",8.3
+RC208A,"kaljenje, 30000 ocjena",9.6
+RC208A,"tabu, 30000 ocjena",11.1
