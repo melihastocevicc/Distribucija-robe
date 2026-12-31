@@ -36,12 +36,16 @@ Obje instance imaju dopustivo rješenje: oba algoritma su ga našla u svih 20 po
 
 
 
-## 24. 12. 2026: izbor lanca
-- Razmatrano: Bingo i Konzum
-- Izabrano: Bingo, 129 marketa.
-- Zašto: ima ih dovoljno za obje instance.
-- Šta nije radilo: većini marketa na mapi fali adresa (100 je bez grada,
-  96 bez ulice). Polja su ostala prazna, koristim koordinate.
+## 3. Udaljenosti i vremena vožnje
+
+- Izvor: OSRM servis (router.project-osrm.org), koji računa po stvarnim putevima iz
+  OpenStreetMapa. Preuzeto 24. 12. 2026.
+- Udaljenost i vrijeme od A do B i od B do A su posebni podaci i mogu se razlikovati.
+- OSRM računa vrijeme za automobil. Pretpostavka je da teretno vozilo vozi 25% duže, pa
+  su vremena u instancama pomnožena sa 1,25.
+- Marketi do kojih vožnja tamo i nazad traje više od 7 h automobilom su izostavljeni.
+  Sa 7 h je najduža vožnja teretnim vozilom 8,7 h, što je ispod 9 h dnevne vožnje iz
+  Uredbe EU 561/2006.
 
 ## 24. 12. 2026: dupli marketi
 - Razmatrano: zadržati sve markete ili izostaviti one koji su preblizu.
