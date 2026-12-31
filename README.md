@@ -9,6 +9,8 @@ vrijeme, a ukupni trošak bude što manji. Problem rješavaju dva algoritma:
 
 **Aplikacija radi i bez instalacije: https://melihastocevicc.github.io/Distribucija-robe/**
 
+**Seminarski rad: [docs/seminarski-rad-distribucija-robe-BiH.pdf](docs/seminarski-rad-distribucija-robe-BiH.pdf)**
+
 Tu isti Python kod radi u browseru, pomoću alata [Pyodide](https://pyodide.org). Stranica se sama
 objavi poslije svakog `git push` (folder `online/` i `.github/workflows/stranica.yml`).
 
