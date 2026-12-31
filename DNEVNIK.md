@@ -47,13 +47,28 @@ Obje instance imaju dopustivo rješenje: oba algoritma su ga našla u svih 20 po
   Sa 7 h je najduža vožnja teretnim vozilom 8,7 h, što je ispod 9 h dnevne vožnje iz
   Uredbe EU 561/2006.
 
-## 24. 12. 2026: dupli marketi
-- Razmatrano: zadržati sve markete ili izostaviti one koji su preblizu.
-- Izabrano: unutar 200 m ostaje samo jedan Bingo.
-- Zašto: isti market je nekad ucrtan dvaput. Bolje je izostaviti jedan
-  stvarni market nego zadržati jedan koji ne postoji.
-- Rezultat: nađeno 10 bliskih parova. Prije čišćenja 129 marketa,
-  poslije 120.
+
+### Provjera
+
+Poređenje s vazdušnom udaljenošću (`provjeriMatrice.py`), 14.382 para:
+
+- cesta je u prosjeku 1,53 puta duža od vazdušne linije (od 1,02 do 3,53),
+- nijedna cesta nije kraća od vazdušne linije,
+- prosječna brzina automobila je 56,3 km/h.
+
+Ručna provjera pet ruta od centra, Google Maps, automobil, prva ponuđena ruta. Redni
+brojevi su iz `podaci/lokacije_velika.csv`:
+
+| Market | OSRM | Google Maps |
+|---|---|---|
+| 1 | 2,4 km, 6 min | 2,5 km, 5 min |
+| 25 | 11,7 km, 18 min | 11,8 km, 17 min |
+| 60 | 122,3 km, 130 min | 126 km, 134 min |
+| 90 | 104,4 km, 97 min | 103 km, 91 min |
+| 120 | 309,6 km, 291 min | 304 km, 277 min |
+
+Kilometri se razlikuju najviše 5%, pa su podaci upotrebljivi.
+
 - Mana: moguće je da je izostavljena i neka stvarna prodavnica.
 ## 24. 12. 2026: distributivni centar
 - Razmatrano: Bingo centar u Tuzli i Bingo centar u Sarajevu.
